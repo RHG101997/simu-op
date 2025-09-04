@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simu-opt"
+version = "0.1.0"
+description = "A modular, schema-driven optimization framework for simulation and parameter optimization"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [
+    {name = "RHG", email = "your.email@example.com"}
+]
+license = {text = "MIT"}
+keywords = ["optimization", "simulation", "schema", "research"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+dependencies = [
+    "pydantic>=2.0.0",
+    "numpy>=1.20.0",
+    "scipy>=1.7.0",
+    "click>=8.0.0",
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    "pyyaml>=6.0",
+    "jsonschema>=4.0.0",
+]
+
+[project.optional-dependencies]
+web = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "jinja2>=3.1.0",
+    "python-multipart>=0.0.6",
+]
+optimization = [
+    "scikit-optimize>=0.9.0",
+    "optuna>=3.0.0",
+    "hyperopt>=0.2.7",
+    "pymoo>=0.6.0",
+]
+plotting = [
+    "matplotlib>=3.5.0",
+    "plotly>=5.0.0",
+    "seaborn>=0.11.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+all = ["simu-opt[web,optimization,plotting,dev]"]
+
+[project.scripts]
+simu-opt = "simu_opt.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/RHG101997/simu-op"
+Repository = "https://github.com/RHG101997/simu-op.git"
+Issues = "https://github.com/RHG101997/simu-op/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--cov=simu_opt --cov-report=term-missing"

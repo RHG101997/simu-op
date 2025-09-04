@@ -1,0 +1,49 @@
+{
+  "name": "Custom Simulation Example",
+  "description": "Optimization with custom Python simulation code",
+  "system": {
+    "name": "Custom Simulation System",
+    "description": "System with custom Python simulation code",
+    "variables": [
+      {
+        "name": "amplitude",
+        "type": "continuous",
+        "bounds": [0.1, 5.0],
+        "description": "Wave amplitude parameter"
+      },
+      {
+        "name": "frequency",
+        "type": "continuous",
+        "bounds": [0.1, 10.0],
+        "description": "Wave frequency parameter"
+      },
+      {
+        "name": "phase",
+        "type": "continuous",
+        "bounds": [0.0, 6.28],
+        "description": "Phase shift parameter"
+      }
+    ],
+    "objectives": [
+      {
+        "name": "wave_energy",
+        "type": "minimize",
+        "expression": "result",
+        "description": "Total wave energy over time"
+      }
+    ],
+    "simulation_code": "import numpy as np\n\n# Custom simulation: calculate wave energy\nt = np.linspace(0, 1, 100)\nwave = amplitude * np.sin(2 * np.pi * frequency * t + phase)\nresult = np.sum(wave**2) / len(wave)  # Average energy\n",
+    "parameters": {
+      "simulation_type": "wave_analysis",
+      "time_points": 100
+    }
+  },
+  "algorithm": {
+    "name": "scipy_minimize",
+    "parameters": {
+      "method": "L-BFGS-B"
+    },
+    "max_iterations": 200,
+    "tolerance": 1e-6
+  }
+}

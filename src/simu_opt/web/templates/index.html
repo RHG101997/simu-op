@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simu-Opt - Optimization Framework</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background-color: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+        }
+        .main-content {
+            min-height: 100vh;
+        }
+        .step-card {
+            border-left: 4px solid #007bff;
+            margin-bottom: 1rem;
+        }
+        .step-card.active {
+            border-left-color: #28a745;
+            background-color: #f8fff9;
+        }
+        .variable-row, .objective-row, .constraint-row {
+            background-color: #f8f9fa;
+            border-radius: 0.375rem;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .results-panel {
+            background-color: #f8f9fa;
+            border-radius: 0.375rem;
+            padding: 1.5rem;
+        }
+        .status-running {
+            color: #ffc107;
+        }
+        .status-completed {
+            color: #28a745;
+        }
+        .status-failed {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 sidebar p-3">
+                <h4 class="mb-4">
+                    <i class="fas fa-cogs"></i> Simu-Opt
+                </h4>
+                
+                <div class="step-card card active" id="step-1">
+                    <div class="card-body">
+                        <h6><i class="fas fa-sliders-h"></i> 1. Define Variables</h6>
+                        <p class="small text-muted mb-0">Set up optimization variables</p>
+                    </div>
+                </div>
+                
+                <div class="step-card card" id="step-2">
+                    <div class="card-body">
+                        <h6><i class="fas fa-bullseye"></i> 2. Define Objectives</h6>
+                        <p class="small text-muted mb-0">Specify what to optimize</p>
+                    </div>
+                </div>
+                
+                <div class="step-card card" id="step-3">
+                    <div class="card-body">
+                        <h6><i class="fas fa-ban"></i> 3. Add Constraints</h6>
+                        <p class="small text-muted mb-0">Optional constraints</p>
+                    </div>
+                </div>
+                
+                <div class="step-card card" id="step-4">
+                    <div class="card-body">
+                        <h6><i class="fas fa-robot"></i> 4. Select Algorithm</h6>
+                        <p class="small text-muted mb-0">Choose optimization method</p>
+                    </div>
+                </div>
+                
+                <div class="step-card card" id="step-5">
+                    <div class="card-body">
+                        <h6><i class="fas fa-play"></i> 5. Run Optimization</h6>
+                        <p class="small text-muted mb-0">Execute and view results</p>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <button class="btn btn-outline-primary btn-sm w-100 mb-2" onclick="loadExample()">
+                        <i class="fas fa-file-code"></i> Load Example
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm w-100 mb-2" onclick="exportSchema()">
+                        <i class="fas fa-download"></i> Export Schema
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm w-100" onclick="importSchema()">
+                        <i class="fas fa-upload"></i> Import Schema
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-9 main-content p-4">
+                <div id="content-step-1" class="step-content">
+                    <h3><i class="fas fa-sliders-h"></i> Define Variables</h3>
+                    <p class="text-muted">Define the variables that will be optimized.</p>
+                    
+                    <div id="variables-container">
+                        <!-- Variables will be added here dynamically -->
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="addVariable()">
+                        <i class="fas fa-plus"></i> Add Variable
+                    </button>
+                    
+                    <div class="mt-3">
+                        <button class="btn btn-success" onclick="nextStep(2)">Next: Objectives</button>
+                    </div>
+                </div>
+                
+                <div id="content-step-2" class="step-content d-none">
+                    <h3><i class="fas fa-bullseye"></i> Define Objectives</h3>
+                    <p class="text-muted">Specify what you want to minimize or maximize.</p>
+                    
+                    <div id="objectives-container">
+                        <!-- Objectives will be added here dynamically -->
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="addObjective()">
+                        <i class="fas fa-plus"></i> Add Objective
+                    </button>
+                    
+                    <div class="mt-3">
+                        <button class="btn btn-secondary me-2" onclick="nextStep(1)">Previous</button>
+                        <button class="btn btn-success" onclick="nextStep(3)">Next: Constraints</button>
+                    </div>
+                </div>
+                
+                <div id="content-step-3" class="step-content d-none">
+                    <h3><i class="fas fa-ban"></i> Add Constraints</h3>
+                    <p class="text-muted">Add constraints to limit the solution space (optional).</p>
+                    
+                    <div id="constraints-container">
+                        <!-- Constraints will be added here dynamically -->
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="addConstraint()">
+                        <i class="fas fa-plus"></i> Add Constraint
+                    </button>
+                    
+                    <div class="mt-3">
+                        <button class="btn btn-secondary me-2" onclick="nextStep(2)">Previous</button>
+                        <button class="btn btn-success" onclick="nextStep(4)">Next: Algorithm</button>
+                    </div>
+                </div>
+                
+                <div id="content-step-4" class="step-content d-none">
+                    <h3><i class="fas fa-robot"></i> Select Algorithm</h3>
+                    <p class="text-muted">Choose the optimization algorithm and configure parameters.</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label">Algorithm</label>
+                            <select class="form-select" id="algorithm-select" onchange="updateAlgorithmInfo()">
+                                <option value="">Loading algorithms...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Max Iterations</label>
+                            <input type="number" class="form-control" id="max-iterations" value="100">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Tolerance</label>
+                            <input type="number" class="form-control" id="tolerance" value="1e-6" step="1e-6">
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3" id="algorithm-info">
+                        <!-- Algorithm information will be displayed here -->
+                    </div>
+                    
+                    <div class="mt-3">
+                        <button class="btn btn-secondary me-2" onclick="nextStep(3)">Previous</button>
+                        <button class="btn btn-success" onclick="nextStep(5)">Next: Run</button>
+                    </div>
+                </div>
+                
+                <div id="content-step-5" class="step-content d-none">
+                    <h3><i class="fas fa-play"></i> Run Optimization</h3>
+                    <p class="text-muted">Execute the optimization and view results.</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6><i class="fas fa-cog"></i> Problem Summary</h6>
+                                </div>
+                                <div class="card-body" id="problem-summary">
+                                    <!-- Problem summary will be displayed here -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6><i class="fas fa-check-circle"></i> Validation</h6>
+                                </div>
+                                <div class="card-body" id="validation-results">
+                                    <button class="btn btn-outline-primary" onclick="validateProblem()">
+                                        <i class="fas fa-check"></i> Validate Problem
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <button class="btn btn-primary btn-lg" onclick="runOptimization()" id="run-button">
+                            <i class="fas fa-play"></i> Run Optimization
+                        </button>
+                    </div>
+                    
+                    <div class="mt-4" id="results-container" style="display: none;">
+                        <div class="results-panel">
+                            <h5><i class="fas fa-chart-line"></i> Results</h5>
+                            <div id="optimization-status">
+                                <!-- Status will be displayed here -->
+                            </div>
+                            <div id="optimization-results" class="mt-3">
+                                <!-- Results will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <button class="btn btn-secondary" onclick="nextStep(4)">Previous</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hidden file input for import -->
+    <input type="file" id="import-file-input" accept=".json,.yaml,.yml" style="display: none;" onchange="handleFileImport(event)">
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>

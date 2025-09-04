@@ -1,0 +1,39 @@
+{
+  "name": "Rosenbrock Function Optimization",
+  "description": "Classic Rosenbrock banana function optimization problem",
+  "system": {
+    "name": "Rosenbrock System",
+    "description": "2D Rosenbrock function: f(x1,x2) = 100*(x2-x1^2)^2 + (1-x1)^2",
+    "variables": [
+      {
+        "name": "x1",
+        "type": "continuous",
+        "bounds": [-2.0, 2.0],
+        "description": "First variable"
+      },
+      {
+        "name": "x2",
+        "type": "continuous",
+        "bounds": [-2.0, 2.0],
+        "description": "Second variable"
+      }
+    ],
+    "objectives": [
+      {
+        "name": "rosenbrock",
+        "type": "minimize",
+        "expression": "100 * (x2 - x1**2)**2 + (1 - x1)**2",
+        "description": "Rosenbrock banana function (global minimum at [1,1])"
+      }
+    ]
+  },
+  "algorithm": {
+    "name": "differential_evolution",
+    "parameters": {
+      "population_size": 15
+    },
+    "max_iterations": 500,
+    "tolerance": 1e-6,
+    "seed": 42
+  }
+}

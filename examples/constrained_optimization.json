@@ -1,0 +1,46 @@
+{
+  "name": "Constrained Optimization Example",
+  "description": "Minimize distance from origin subject to linear constraint",
+  "system": {
+    "name": "Constrained System",
+    "description": "Two-variable constrained optimization",
+    "variables": [
+      {
+        "name": "x",
+        "type": "continuous",
+        "bounds": [-5.0, 5.0],
+        "description": "X coordinate"
+      },
+      {
+        "name": "y",
+        "type": "continuous",
+        "bounds": [-5.0, 5.0],
+        "description": "Y coordinate"
+      }
+    ],
+    "objectives": [
+      {
+        "name": "minimize_distance",
+        "type": "minimize",
+        "expression": "x**2 + y**2",
+        "description": "Squared distance from origin"
+      }
+    ],
+    "constraints": [
+      {
+        "name": "linear_constraint",
+        "type": "inequality",
+        "expression": "x + y - 1",
+        "description": "Linear constraint: x + y >= 1"
+      }
+    ]
+  },
+  "algorithm": {
+    "name": "scipy_minimize",
+    "parameters": {
+      "method": "SLSQP"
+    },
+    "max_iterations": 1000,
+    "tolerance": 1e-6
+  }
+}

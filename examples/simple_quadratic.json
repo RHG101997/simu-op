@@ -1,0 +1,32 @@
+{
+  "name": "Simple Quadratic Optimization",
+  "description": "Minimize a simple quadratic function f(x) = (x-2)^2 + 1",
+  "system": {
+    "name": "Quadratic System",
+    "description": "Single-variable quadratic optimization problem",
+    "variables": [
+      {
+        "name": "x",
+        "type": "continuous",
+        "bounds": [-10.0, 10.0],
+        "description": "Input variable to be optimized"
+      }
+    ],
+    "objectives": [
+      {
+        "name": "minimize_quadratic",
+        "type": "minimize",
+        "expression": "(x - 2)**2 + 1",
+        "description": "Quadratic function with minimum at x=2"
+      }
+    ]
+  },
+  "algorithm": {
+    "name": "scipy_minimize",
+    "parameters": {
+      "method": "BFGS"
+    },
+    "max_iterations": 1000,
+    "tolerance": 1e-6
+  }
+}
