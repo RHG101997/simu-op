@@ -235,6 +235,13 @@ class MyAlgorithm(OptimizationAlgorithm):
         return False
 ```
 
+## TODO
+
+- [ ] Fix web server errors
+- [ ] Address pending GUI issues
+- [ ] Server stalls when solving constrained problems
+- [ ] Resctructure the directory, and remove unnecessary scripts
+
 ## Architecture
 
 ```
